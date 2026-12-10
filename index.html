@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Perfect Quest</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QQJWHNHPHY"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-QQJWHNHPHY',{send_page_view:false});
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -202,6 +210,7 @@ a{color:inherit}
       '<text x="578" y="376" text-anchor="end" font-family="Bangers,Impact,sans-serif" font-size="60" fill="#ffd400" stroke="#000" stroke-width="6" paint-order="stroke" transform="rotate(-5 578 376)" letter-spacing="2">KRAKOOM!</text></svg>'
   };
 
+  function track(){ try{ gtag('event','page_view',{page_title:document.title,page_location:location.href}); }catch(e){} }
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
   function plain(s){return s.replace(/<[^>]+>/g,'')}
 
@@ -234,7 +243,7 @@ a{color:inherit}
       var p = last.split('-'), k = p[0], i = +p[1];
       if(flat[k] && flat[k][i]){ r.innerHTML = '<button class="btn" data-go="'+last+'">Continue: '+META[k].name+', '+esc(labels(k,i).name)+'</button>'; r.classList.remove('hidden'); }
     } else r.classList.add('hidden');
-    show('home'); window.scrollTo(0,0);
+    show('home'); window.scrollTo(0,0); track();
   }
 
   /* a paragraph that is only a short italic sound word becomes a sound effect */
@@ -264,7 +273,7 @@ a{color:inherit}
             '<button class="btn next" data-go="'+k+'-'+(i+1)+'" '+(i<n-1? '':'disabled')+'><small>Next &rarr;</small><span>'+esc(nx||'End of story')+'</span></button></div>';
     $('page').innerHTML = html;
     store.set('ts-last', k+'-'+i);
-    show('read'); window.scrollTo(0,0); updateProgress(); closeToc();
+    show('read'); window.scrollTo(0,0); updateProgress(); closeToc(); track();
   }
   function buildToc(){
     var k = cur.k, h = '<h2>'+META[k].name+'</h2>', lastPart = null;
